@@ -1,0 +1,54 @@
+/* SKYBOUND: Island Flight — bright tropical UI, instruments lit look. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #64b5f6; font-family: "Segoe UI", system-ui, sans-serif; }
+#game-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* HUD */
+#hud { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s ease; color: #fff; }
+#hud.visible { opacity: 1; }
+.instrument { position: absolute; background: rgba(13, 47, 92, 0.62); border: 2px solid rgba(255, 255, 255, 0.75); border-radius: 12px; padding: 10px 14px; backdrop-filter: blur(2px); box-shadow: 0 4px 18px rgba(0,0,0,0.25); min-width: 150px; }
+.hud-top-left { top: 14px; left: 14px; }
+.hud-top-center { top: 14px; left: 50%; transform: translateX(-50%); text-align: center; }
+.hud-top-right { top: 14px; right: 14px; text-align: right; min-width: 180px; }
+.inst-label { font-size: 11px; letter-spacing: 2px; color: #b3e5fc; font-weight: 700; margin-top: 4px; }
+.inst-value { font-size: 22px; font-weight: 800; color: #ffffff; text-shadow: 0 0 8px rgba(0, 229, 255, 0.8); line-height: 1.15; }
+.inst-value.big { font-size: 30px; }
+.gauge-label { font-size: 11px; letter-spacing: 1.5px; font-weight: 700; color: #fff9c4; margin-top: 8px; }
+.gauge { height: 12px; background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.8); border-radius: 7px; overflow: hidden; margin-top: 3px; }
+.gauge-fill { height: 100%; width: 100%; transition: width 0.2s linear; }
+.gauge-fill.fuel { background: linear-gradient(90deg, #ff6d00, #ffd54f); }
+.gauge-fill.hull { background: linear-gradient(90deg, #00e5ff, #69f0ae); }
+.gauge-fill.low { background: linear-gradient(90deg, #e53935, #ff6d00) !important; }
+.hud-bottom-center { position: absolute; bottom: 54px; left: 50%; transform: translateX(-50%); text-align: center; }
+#hud-arrow { font-size: 34px; color: #00e5ff; text-shadow: 0 0 10px rgba(0,229,255,0.9); display: inline-block; transition: transform 0.1s linear; }
+#hud-dist { font-size: 15px; font-weight: 800; letter-spacing: 1px; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
+#hud-popup { font-size: 24px; font-weight: 900; color: #ffeb3b; text-shadow: 0 2px 8px rgba(0,0,0,0.7); min-height: 30px; }
+#hud-popup.pop { animation: popup-pop 0.35s ease; }
+@keyframes popup-pop { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+#hud-warning { font-size: 14px; font-weight: 800; color: #ffccbc; text-shadow: 0 2px 6px rgba(0,0,0,0.7); min-height: 18px; }
+.controls-hint { position: absolute; bottom: 14px; left: 14px; font-size: 12px; font-weight: 700; background: rgba(13,47,92,0.55); padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.5); }
+
+/* Menu */
+#menu { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: linear-gradient(180deg, rgba(21,101,192,0.25), rgba(13,71,161,0.45)); }
+#menu.visible { display: flex; }
+.menu-panel { background: rgba(255, 248, 225, 0.96); border: 3px solid #e53935; border-radius: 20px; padding: 28px 36px; text-align: center; max-width: 560px; width: calc(100% - 32px); box-shadow: 0 18px 50px rgba(0,0,0,0.35); }
+.menu-panel h1 { margin: 0; font-size: 52px; letter-spacing: 4px; color: #0d47a1; }
+.subtitle { margin: 0; font-size: 22px; font-weight: 800; color: #e53935; letter-spacing: 3px; text-transform: uppercase; }
+.tagline { color: #37474f; font-size: 15px; line-height: 1.5; }
+.mission-row { display: flex; gap: 10px; justify-content: center; margin: 16px 0 6px; flex-wrap: wrap; }
+button { font: inherit; font-weight: 800; cursor: pointer; border-radius: 10px; border: 2px solid #0d47a1; background: #ffffff; color: #0d47a1; padding: 10px 18px; }
+button:hover { background: #e3f2fd; }
+button.selected { background: #0d47a1; color: #ffffff; }
+#mission-blurb { min-height: 42px; color: #37474f; font-size: 14px; }
+#menu-start { background: #e53935; border-color: #b71c1c; color: #fff; font-size: 19px; padding: 13px 34px; margin-top: 8px; }
+#menu-start:hover { background: #c62828; }
+.controls-list { font-size: 12px; color: #546e7a; margin-top: 16px; line-height: 1.6; }
+
+/* Overlays */
+.overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(13, 47, 92, 0.55); }
+.overlay.visible { display: flex; }
+.overlay-panel { background: rgba(255, 248, 225, 0.97); border: 3px solid #0d47a1; border-radius: 18px; padding: 26px 34px; text-align: center; max-width: 460px; width: calc(100% - 32px); box-shadow: 0 16px 44px rgba(0,0,0,0.4); }
+.overlay-panel h2 { margin: 0 0 10px; color: #0d47a1; font-size: 32px; }
+.overlay-panel p { color: #37474f; font-size: 15px; line-height: 1.5; }
+.overlay-panel button { display: block; width: 100%; margin: 8px 0; }

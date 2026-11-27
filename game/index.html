@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKYBOUND: Island Flight</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.min.js"}}
+</script>
+</head>
+<body>
+<canvas id="game-canvas" aria-label="SKYBOUND Island Flight: 3D arcade flight over a tropical archipelago"></canvas>
+
+<div id="hud" aria-label="Flight instruments">
+  <div class="hud-top-left instrument">
+    <div class="inst-label">ALTITUDE</div>
+    <div class="inst-value" id="hud-alt">14 m</div>
+    <div class="inst-label">SPEED</div>
+    <div class="inst-value" id="hud-spd">86 kt</div>
+    <div class="inst-label">HEADING</div>
+    <div class="inst-value" id="hud-hdg">000°</div>
+  </div>
+  <div class="hud-top-center instrument">
+    <div class="inst-label" id="hud-timer-label">TIME LEFT</div>
+    <div class="inst-value big" id="hud-timer">1:30</div>
+    <div class="inst-label">RINGS <span id="hud-rings">0 / 4</span></div>
+  </div>
+  <div class="hud-top-right instrument">
+    <div class="inst-label">SCORE</div>
+    <div class="inst-value big" id="hud-score">000000</div>
+    <div class="gauge-label" id="hud-fuel-text">FUEL 100%</div>
+    <div class="gauge"><div class="gauge-fill fuel" id="hud-fuel-bar"></div></div>
+    <div class="gauge-label" id="hud-hull-text">HULL 100%</div>
+    <div class="gauge"><div class="gauge-fill hull" id="hud-hull-bar"></div></div>
+  </div>
+  <div class="hud-bottom-center">
+    <div id="hud-arrow" aria-hidden="true">▲</div>
+    <div id="hud-dist">RING 1 · 65 m</div>
+    <div id="hud-popup"></div>
+    <div id="hud-warning"></div>
+  </div>
+  <div class="hud-bottom-left controls-hint">W/S pitch · A/D roll · Shift/Space speed · Esc pause</div>
+</div>
+
+<div id="menu" aria-label="Main menu">
+  <div class="menu-panel">
+    <h1>SKYBOUND</h1>
+    <p class="subtitle">Island Flight</p>
+    <p class="tagline">Thread the cyan rings over a bright tropical archipelago. Watch your fuel — rings and runway low-passes refill it.</p>
+    <div class="mission-row">
+      <button id="mission-timed" type="button">Timed Ring Run</button>
+      <button id="mission-score" type="button">Score Run</button>
+    </div>
+    <p id="mission-blurb"></p>
+    <button id="menu-start" type="button">Start Flight</button>
+    <p class="controls-list">W pitch down · S pitch up · A/D roll + turn · Shift faster · Space slower · Mouse steer · Esc pause · R restart</p>
+  </div>
+</div>
+
+<div id="overlays">
+  <div id="overlay-pause" class="overlay">
+    <div class="overlay-panel">
+      <h2>Paused</h2>
+      <button id="pause-resume" type="button">Resume</button>
+      <button id="pause-restart" type="button">Restart</button>
+      <button id="pause-menu" type="button">Main Menu</button>
+    </div>
+  </div>
+  <div id="overlay-crash" class="overlay">
+    <div class="overlay-panel">
+      <h2>Flight Ended</h2>
+      <p id="crash-reason"></p>
+      <button id="crash-restart" type="button">Fly Again (R)</button>
+      <button id="crash-menu" type="button">Main Menu</button>
+    </div>
+  </div>
+  <div id="overlay-complete" class="overlay">
+    <div class="overlay-panel">
+      <h2>Course Clear!</h2>
+      <p id="complete-text"></p>
+      <button id="complete-restart" type="button">Fly Again (R)</button>
+      <button id="complete-menu" type="button">Main Menu</button>
+    </div>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

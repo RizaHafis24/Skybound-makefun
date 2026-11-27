@@ -1,0 +1,11 @@
+[package]
+name = "skybound-island-flight"
+version = "0.1.0"
+description = "SKYBOUND: Island Flight — desktop packaging placeholder (post-bounty, not built for this entry)."
+edition = "2021"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
